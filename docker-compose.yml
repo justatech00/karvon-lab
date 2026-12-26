@@ -1,0 +1,105 @@
+# Karvon Logistics - vulnerable lab
+# Start everything:  docker compose up -d
+# Stop:              docker compose down
+# Reset to clean:    docker compose down -v && docker compose up -d --build
+#
+# Only the proxy is published to the host. Every other service sits on an
+# internal Docker network and is reachable only through Nginx, which routes
+# by the Host header. Set LAB_BIND in a .env file to expose it on the LAN
+# (e.g. LAB_BIND=0.0.0.0); it defaults to localhost for safe local testing.
+
+services:
+  proxy:
+    build: ./nginx
+    restart: unless-stopped
+    ports:
+      - "${LAB_BIND:-127.0.0.1}:80:80"
+    networks:
+      - edge
+      - opsnet
+    depends_on:
+      - www
+      - blog
+      - portal
+      - track
+      - staging
+      - api
+      - ops
+
+  db:
+    build: ./db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: r00t_karvon_internal
+    networks:
+      - data
+    # Not published to the host: internal network only.
+
+  www:
+    build: ./www
+    restart: unless-stopped
+    networks:
+      - edge
+
+  blog:
+    build: ./blog
+    restart: unless-stopped
+    networks:
+      - edge
+      - data
+    depends_on:
+      - db
+
+  portal:
+    build: ./portal
+    restart: unless-stopped
+    networks:
+      - edge
+      - data
+    depends_on:
+      - db
+
+  track:
+    build: ./track
+    restart: unless-stopped
+    networks:
+      - edge
+
+  staging:
+    build: ./staging
+    restart: unless-stopped
+    networks:
+      - edge
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    networks:
+      - edge
+      - data
+    depends_on:
+      - db
+
+  ops:
+    build: ./ops
+    restart: unless-stopped
+    # Reachable through the proxy over opsnet. opsnet allows outbound so that
+    # reverse shells from the intended RCE can connect back to the attacker.
+    # Blast radius is contained at the Docker level instead: no --privileged,
+    # no docker socket, no host mounts, plus the limits below. Root INSIDE this
+    # container is therefore not root on the host.
+    networks:
+      - opsnet
+    pids_limit: 200
+    mem_limit: 512m
+    cpus: 1.0
+
+networks:
+  edge:
+    driver: bridge
+  data:
+    driver: bridge
+    internal: true   # no route to the outside world
+  opsnet:
+    driver: bridge
+    # NOT internal: ops needs outbound so reverse shells can reach the attacker.

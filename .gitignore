@@ -1,0 +1,4 @@
+.env
+*.cookie
+*.log
+h.txt

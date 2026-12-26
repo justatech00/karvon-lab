@@ -1,0 +1,31 @@
+                        ,,__
+              ..  ..   / o._)                   .---.
+             /--'/--\  \-'||        .----.    .'     '.
+            /        \_/ / |      .'      '..'         '-._
+          .'\  \__\  __.'.'     .'          i-._
+            )\ |  )\ |      _.'
+           // \\ // \\
+          ||_  \\|_  \\_
+    mrf   '--' '--'' '--'
+
+╔══════════════════════════════════════════════════════════════╗
+║      R O O T   F L A G  —  Karvon Logistics · Ops Breach      ║
+╚══════════════════════════════════════════════════════════════╝
+
+      🚩  KARVON{k4rv0n_k0rd1m_tuy4l4r1_b0zl4b_k3l4r}
+
+  ────────────────────────────────────────────────────────────
+   Full kill chain — a single IP all the way to root:
+  ────────────────────────────────────────────────────────────
+   [✓] 1. Recon .............. bare IP  →  karvon.local
+   [✓] 2. Vhost fuzzing ...... found staging / api / ops
+   [✓] 3. JS deobfuscation ... leaked internal API key
+   [✓] 4. UNION SQLi ......... dumped staff MD5 hash
+   [✓] 5. Hash cracking ...... rockyou  →  'silkroad'
+   [✓] 6. Weak creds ......... logged into the ops console
+   [✓] 7. Command injection .. OS command injection → reverse shell
+   [✓] 8. SUID misconfig ..... find + GTFOBins  →  R O O T
+  ────────────────────────────────────────────────────────────
+   You turned one IP address into full control of the box.
+   That's the whole job. Respect. — Karvon Logistics Security
+  ════════════════════════════════════════════════════════════

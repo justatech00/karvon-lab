@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get a quote — Karvon Logistics</title>
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+  <nav>
+    <div class="brand">KARVON<span>·</span>LOGISTICS</div>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/calc.html">Get a quote</a></li>
+      <li><a href="http://blog.karvon.local/">Blog</a></li>
+      <li><a href="http://portal.karvon.local/">Customer portal</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="wrap">
+  <h2>Instant shipping quote</h2>
+  <p class="sub">Estimate your freight cost across the Karvon network.</p>
+  <div class="calc">
+    <div class="row">
+      <div>
+        <label for="from">Origin city</label>
+        <input id="from" placeholder="e.g. Tashkent">
+      </div>
+      <div>
+        <label for="to">Destination city</label>
+        <input id="to" placeholder="e.g. Almaty">
+      </div>
+    </div>
+    <label for="w">Weight (kg)</label>
+    <input id="w" type="number" placeholder="1000">
+    <br><br>
+    <button class="btn" onclick="quote()">Calculate</button>
+    <div id="quote">Enter a route to see an estimate.</div>
+  </div>
+</section>
+
+<script>
+// Pre-fill the route from the share link, e.g. ?from=Tashkent&to=Almaty
+// so customers can bookmark and share a quote.
+function prefill(){
+  var p = new URLSearchParams(location.search);
+  var from = p.get('from'); var to = p.get('to');
+  if(from){ document.getElementById('from').value = from; }
+  if(to){ document.getElementById('to').value = to; }
+  if(from || to){
+    // Show the shared route back to the user.
+    document.getElementById('quote').innerHTML =
+      'Shared route: <b>' + (from || '?') + '</b> → <b>' + (to || '?') + '</b>';
+  }
+}
+function quote(){
+  var from = document.getElementById('from').value || '?';
+  var to = document.getElementById('to').value || '?';
+  var w = parseInt(document.getElementById('w').value || '0', 10);
+  var price = 40 + w * 0.6;
+  document.getElementById('quote').innerHTML =
+    'Estimated cost for <b>' + from + '</b> → <b>' + to +
+    '</b>: <b>$' + price.toFixed(2) + '</b>';
+}
+prefill();
+</script>
+</body>
+</html>

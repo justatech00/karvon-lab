@@ -1,0 +1,15 @@
+<?php
+/*
+ * Karvon Logistics — legacy marketing site config (ARCHIVED)
+ * Left over from the old PHP site before the static rebuild.
+ * These credentials belonged to the decommissioned marketing CMS and are
+ * no longer valid on any live service — do not reuse.
+ */
+define('SITE_NAME', 'Karvon Logistics');
+define('CMS_DB_HOST', 'oldcms.internal.disabled');
+define('CMS_DB_USER', 'cms_admin');
+define('CMS_DB_PASS', 'OldCms!2019_decommissioned');
+
+// Internal build note left by the dev team:
+// recon flag -> KARVON{exposed_backup_in_robots}
+?>

@@ -1,0 +1,15 @@
+  __          _   _        _    _ 
+ / _|___  ___| |_| |_  ___| |__| |
+|  _/ _ \/ _ \  _| ' \/ _ \ / _` |
+|_| \___/\___/\__|_||_\___/_\__,_|
+                                  
+
+  ───────────────────────────────────────────────────────────
+   U S E R   F L A G  —  foothold via OS command injection
+  ───────────────────────────────────────────────────────────
+
+      🔓  KARVON{f00th0ld_0n_0ps_v1a_cmd_1nj3ct10n}
+
+   You have code execution as a low-privilege service account.
+   This is your foothold on the Karvon ops box.
+  ───────────────────────────────────────────────────────────
